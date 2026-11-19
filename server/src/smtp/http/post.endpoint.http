@@ -1,0 +1,10 @@
+POST http://localhost:3001/sendemail
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoiY2hhbmRhbmRlZXA5NTAxMkBnbWFpbC5jb20iLCJpYXQiOjE3Njc5NTUyMTIsImV4cCI6MTc2ODA0MTYxMn0.KgjyubXzhCUXE9xBSibbNSDraZsau5OJlCfntZKw0og
+
+{
+  "email": "pbkaran999@gmail.com",
+  "subject": "SMTP Test",
+  "name" : "Chandan",
+  "message": "This email was sent via HTTP request!"
+}
