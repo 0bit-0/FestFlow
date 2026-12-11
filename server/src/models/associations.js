@@ -14,6 +14,8 @@ const Ticket = require("./ticket.model.js");
 const Result = require("./result.model.js");
 const Certificate = require("./certificate.model.js");
 const Sponsor = require("./sponsor.model.js");
+const RefreshToken = require("./refreshToken.model.js");
+const EmailVerification = require("./emailVerification.model.js");
 
 // Institution (tenant) owns users, fests and venues
 Institution.hasMany(User, { foreignKey: "institutionId" });
@@ -104,6 +106,13 @@ Certificate.belongsTo(Registration, { foreignKey: "registrationId" });
 Fest.hasMany(Sponsor, { foreignKey: "festId" });
 Sponsor.belongsTo(Fest, { foreignKey: "festId" });
 
+// Auth tokens (deleted automatically when the user is deleted)
+User.hasMany(RefreshToken, { foreignKey: "userId", onDelete: "CASCADE" });
+RefreshToken.belongsTo(User, { foreignKey: "userId" });
+
+User.hasMany(EmailVerification, { foreignKey: "userId", onDelete: "CASCADE" });
+EmailVerification.belongsTo(User, { foreignKey: "userId" });
+
 module.exports = {
   sequelize,
   Institution,
@@ -119,5 +128,7 @@ module.exports = {
   Ticket,
   Result,
   Certificate,
-  Sponsor
+  Sponsor,
+  RefreshToken,
+  EmailVerification
 };

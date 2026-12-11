@@ -1,0 +1,12 @@
+POST http://localhost:3002/v1/auth/register
+Content-Type: application/json
+
+{
+  "firstname": "Cb",
+  "lastname": "Singh",
+  "username": "cbsingh",
+  "email": "chandandeep95012@gmail.com",
+  "phone": "9111111111",
+  "password": "111111@Xx",
+  "externalInstitutionName": "ABC College"
+}
